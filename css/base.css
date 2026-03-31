@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════
+   css/base.css  — CSS Variables, Reset, Typography
+   Coforge Revenue Intelligence Platform
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand Colors */
+  --coforge-teal:    #00A99D;
+  --coforge-teal-dk: #007B74;
+  --coforge-dark:    #1A2B3C;
+  --coforge-navy:    #0D1E2E;
+  --coforge-accent:  #FF6B35;
+  --coforge-green:   #28C76F;
+  --coforge-yellow:  #FFB800;
+  --coforge-red:     #EA5455;
+  --coforge-blue:    #007BFF;
+  --coforge-purple:  #6b4caf;
+
+  /* Neutral / UI */
+  --coforge-light:   #F4F7FA;
+  --coforge-border:  #E2E8F0;
+  --coforge-text:    #2D3748;
+  --coforge-muted:   #718096;
+  --coforge-white:   #FFFFFF;
+
+  /* Layout */
+  --sidebar-w:  260px;
+  --header-h:   64px;
+  --card-radius: 12px;
+
+  /* Gradients */
+  --teal-grad:  linear-gradient(135deg, #00A99D 0%, #007B74 100%);
+  --navy-grad:  linear-gradient(135deg, #1A2B3C 0%, #0D1E2E 100%);
+  --orange-grad:linear-gradient(135deg, #FF6B35 0%, #FF9500 100%);
+  --green-grad: linear-gradient(135deg, #28C76F 0%, #00CFB4 100%);
+  --blue-grad:  linear-gradient(135deg, #007BFF 0%, #6610F2 100%);
+  --red-grad:   linear-gradient(135deg, #EA5455 0%, #FF7676 100%);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+  --shadow-lg:  0 10px 40px rgba(0,0,0,.14);
+
+  /* Transitions */
+  --t-fast: .15s ease;
+  --t-med:  .25s ease;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--coforge-light);
+  color: var(--coforge-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--coforge-teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { font-family: 'DM Sans', sans-serif; cursor: pointer; }
+
+input, select, textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+}
+
+h1, h2, h3 { font-family: 'DM Serif Display', serif; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--coforge-border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #c1c9d2; }
+
+/* ─── Utility ─── */
+.d-flex   { display: flex; }
+.d-none   { display: none !important; }
+.d-block  { display: block; }
+.gap-4    { gap: 4px; }
+.gap-8    { gap: 8px; }
+.gap-12   { gap: 12px; }
+.gap-16   { gap: 16px; }
+.gap-20   { gap: 20px; }
+.mt-12    { margin-top: 12px; }
+.mt-16    { margin-top: 16px; }
+.mt-20    { margin-top: 20px; }
+.mb-12    { margin-bottom: 12px; }
+.mb-16    { margin-bottom: 16px; }
+.mb-20    { margin-bottom: 20px; }
+.fw-600   { font-weight: 600; }
+.fw-700   { font-weight: 700; }
+.text-sm  { font-size: 12px; }
+.text-muted { color: var(--coforge-muted); }
+.text-teal  { color: var(--coforge-teal); }
+.text-red   { color: var(--coforge-red); }
+.text-green { color: var(--coforge-green); }
+.align-center { align-items: center; }
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1); opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-260px); transition: transform var(--t-med); }
+  .sidebar.open { transform: translateX(0); width: 260px; }
+}

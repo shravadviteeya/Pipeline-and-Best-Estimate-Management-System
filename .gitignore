@@ -1,0 +1,29 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (if you ever add a build step)
+node_modules/
+
+# Environment (NEVER commit API keys)
+.env
+.env.local
+.env.production
+secrets.js
+
+# Build output
+dist/
+build/
+
+# Uploaded files
+uploads/

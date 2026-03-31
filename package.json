@@ -1,0 +1,19 @@
+{
+  "name": "coforge-revenue-intelligence-platform",
+  "version": "1.0.0",
+  "description": "Industry-level pipeline monitoring, resource management, and Best Estimate input system for Coforge leadership teams.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . --listen 8080",
+    "dev": "npx serve . --listen 8080 --open",
+    "lint": "echo 'No build step required — pure HTML/CSS/JS'",
+    "deploy:github": "echo 'Push to gh-pages branch to deploy via GitHub Pages'"
+  },
+  "keywords": ["coforge", "revenue", "pipeline", "salesforce", "best-estimate", "ai", "dashboard"],
+  "author": "Coforge Internal Tools",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

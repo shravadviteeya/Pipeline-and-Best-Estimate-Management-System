@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════
+   css/pages.css  — Page-specific styles
+   Coforge Revenue Intelligence Platform
+═══════════════════════════════════════════════════════════ */
+
+/* ─── BE FORM ─── */
+.be-form { padding: 22px 26px; }
+
+.be-summary-box {
+  background: rgba(0,169,157,.06);
+  border: 1px solid rgba(0,169,157,.2);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;
+  display: none;
+}
+.be-summary-box.visible { display: block; }
+.be-summary-title {
+  font-size: 12px; font-weight: 700; color: var(--coforge-teal);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px;
+}
+.be-summary-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px;
+}
+.be-summary-grid .val   { font-weight: 700; font-size: 15px; }
+.be-summary-grid .label { color: var(--coforge-muted); font-size: 12px; margin-bottom: 2px; }
+
+/* ─── ACTION ITEM ─── */
+.action-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 9px; margin-bottom: 10px;
+}
+.action-item:last-child { margin-bottom: 0; }
+.action-item-title { font-size: 13px; font-weight: 600; color: var(--coforge-dark); }
+.action-item-sub   { font-size: 12px; color: var(--coforge-muted); margin-top: 2px; }
+.action-item .btn  { margin-left: auto; flex-shrink: 0; }
+.action-red    { background: rgba(234,84,85,.05);  border-left: 3px solid var(--coforge-red); }
+.action-yellow { background: rgba(255,184,0,.05);  border-left: 3px solid var(--coforge-yellow); }
+.action-teal   { background: rgba(0,169,157,.05);  border-left: 3px solid var(--coforge-teal); }
+
+/* ─── CALENDAR TABLE ─── */
+.calendar-badge { font-size: 10.5px; padding: 2px 7px; }
+
+/* ─── FINANCE GRID ─── */
+.finance-highlight { background: rgba(0,169,157,.04); font-weight: 600; }
+
+/* ─── SETTINGS PAGE SPECIFIC ─── */
+.settings-nav {
+  display: flex; flex-direction: column; gap: 4px;
+  background: #fff; border-radius: var(--card-radius);
+  border: 1px solid var(--coforge-border); padding: 10px;
+  margin-bottom: 20px;
+}
+.settings-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  font-size: 13.5px; color: var(--coforge-muted); transition: all var(--t-fast);
+}
+.settings-nav-item:hover  { background: var(--coforge-light); color: var(--coforge-dark); }
+.settings-nav-item.active { background: rgba(0,169,157,.10); color: var(--coforge-teal); font-weight: 500; }
+
+/* Color Picker Swatches */
+.color-swatches { display: flex; gap: 8px; }
+.color-swatch {
+  width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+  border: 2px solid transparent; transition: all var(--t-fast);
+}
+.color-swatch.active,
+.color-swatch:hover { border-color: var(--coforge-dark); transform: scale(1.12); }
+
+/* Notification preference rows */
+.notif-channel {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 8px;
+  background: var(--coforge-light); font-size: 13px;
+}
+
+/* Datasource connection card */
+.ds-conn-card {
+  border: 1.5px solid var(--coforge-border); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 12px;
+  transition: border-color var(--t-fast);
+}
+.ds-conn-card:hover { border-color: var(--coforge-teal); }
+.ds-conn-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ds-conn-name   { font-size: 14px; font-weight: 600; color: var(--coforge-dark); }
+.ds-conn-meta   { font-size: 12px; color: var(--coforge-muted); margin-top: 2px; }
+.ds-conn-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ds-conn-field label { font-size: 11px; font-weight: 500; color: var(--coforge-muted); display: block; margin-bottom: 4px; text-transform: uppercase; }
+.ds-conn-field input { width: 100%; padding: 8px 12px; border: 1.5px solid var(--coforge-border); border-radius: 7px; font-size: 13px; background: var(--coforge-light); outline: none; }
+.ds-conn-field input:focus { border-color: var(--coforge-teal); background: #fff; }
+
+/* Profile Avatar Area */
+.profile-avatar-section {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 22px; border-bottom: 1px solid var(--coforge-border);
+}
+.profile-avatar-big {
+  width: 72px; height: 72px; border-radius: 16px;
+  background: var(--teal-grad); display: flex; align-items: center;
+  justify-content: center; font-size: 26px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.profile-avatar-info h3 { font-size: 18px; font-weight: 700; color: var(--coforge-dark); }
+.profile-avatar-info p  { font-size: 13px; color: var(--coforge-muted); margin-top: 3px; }
+.profile-avatar-info .role-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  background: rgba(0,169,157,.10); color: var(--coforge-teal); margin-top: 6px;
+}

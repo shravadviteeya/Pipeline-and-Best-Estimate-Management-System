@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coforge | Revenue Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LOGIN PAGE
+═══════════════════════════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">C</div>
+      <div class="login-logo-text">Co<span>forge</span></div>
+    </div>
+    <div class="login-title">Revenue Intelligence</div>
+    <div class="login-sub">Sign in to access the Pipeline & Monitoring Platform</div>
+    <div class="login-field">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="name@coforge.com" value="sarah.leader@coforge.com">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" value="password">
+    </div>
+    <div class="login-field">
+      <label>Sign in as</label>
+      <select id="login-role">
+        <option value="sales">Sales Leader</option>
+        <option value="delivery">Delivery Leader</option>
+        <option value="admin">Admin / Executive</option>
+      </select>
+    </div>
+    <button class="login-btn" onclick="Auth.login()">Sign In to Platform</button>
+    <div class="login-demo">🔒 Demo credentials pre-filled — click Sign In</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN APP SHELL
+═══════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text">Co<span>forge</span> <span class="logo-tag">RIP</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Executive Dashboard
+        </div>
+        <div class="nav-item" data-page="ai-insights">
+          <span class="nav-icon">🤖</span> AI Agent Insights
+          <span class="nav-badge">3</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Salesforce Data</div>
+        <div class="nav-item" data-page="pipeline">
+          <span class="nav-icon">🔄</span> Pipeline Tracker
+        </div>
+        <div class="nav-item" data-page="closed-deals">
+          <span class="nav-icon">🏆</span> Closed Deals
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Resource Data (RDG)</div>
+        <div class="nav-item" data-page="employees">
+          <span class="nav-icon">👥</span> Employee Master
+        </div>
+        <div class="nav-item" data-page="bench">
+          <span class="nav-icon">🪑</span> Bench Data
+        </div>
+        <div class="nav-item" data-page="demand">
+          <span class="nav-icon">📋</span> Demand Data
+        </div>
+        <div class="nav-item" data-page="fulfillment">
+          <span class="nav-icon">✅</span> YTD Fulfillment
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Finance</div>
+        <div class="nav-item" data-page="finance">
+          <span class="nav-icon">💰</span> Finance Tracker
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Best Estimates</div>
+        <div class="nav-item" data-page="best-estimates">
+          <span class="nav-icon">🎯</span> Input BE Numbers
+          <span class="nav-badge green" id="be-badge">Due</span>
+        </div>
+        <div class="nav-item" data-page="be-analytics">
+          <span class="nav-icon">📈</span> BE Accuracy &amp; Trends
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Configuration</div>
+        <div class="nav-item" data-page="settings-general">
+          <span class="nav-icon">⚙️</span> Settings
+        </div>
+        <div class="nav-item" data-page="settings-users">
+          <span class="nav-icon">👤</span> User Management
+        </div>
+        <div class="nav-item" data-page="settings-datasources">
+          <span class="nav-icon">🔌</span> Data Source Config
+        </div>
+        <div class="nav-item" data-page="settings-notifications">
+          <span class="nav-icon">🔔</span> Notifications
+        </div>
+        <div class="nav-item" data-page="settings-audit">
+          <span class="nav-icon">📜</span> Audit Log
+        </div>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="user-avatar">SL</div>
+        <div>
+          <div class="user-name" id="user-name">Sarah Leader</div>
+          <div class="user-role" id="user-role">Sales Leader</div>
+        </div>
+        <div class="logout-btn" onclick="Auth.logout()" title="Logout">⏻</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="main-header">
+    <div class="page-title" id="header-title">Executive Dashboard</div>
+    <div class="header-chips">
+      <div class="chip chip-teal"><div class="refresh-dot"></div> Live Sync</div>
+      <div class="chip chip-orange">📅 FY2026 Q4 — Mar 2026</div>
+    </div>
+    <div class="refresh-info"><div class="refresh-dot"></div> Last synced: Today 09:42 AM</div>
+    <button class="header-btn" onclick="UI.showModal('sync-modal')">🔄 Sync Data</button>
+    <button class="header-btn primary" onclick="Nav.goto('best-estimates')">+ Submit BE</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" id="main-content">
+    <!-- Pages are injected here by pages/*.js -->
+  </div>
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     SYNC MODAL
+═══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="sync-modal">
+  <div class="modal" style="width:480px">
+    <div class="modal-header">
+      <div class="modal-title">🔄 Sync Data Sources</div>
+      <div class="modal-close" onclick="UI.closeModal('sync-modal')">✕</div>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+      <div class="sync-row">
+        <div><div class="sync-name">Salesforce Pipeline</div><div class="sync-meta">Last sync: Today 08:42 AM</div></div>
+        <button class="btn btn-primary" onclick="UI.simulateSync(this,'Salesforce')">Sync Now</button>
+      </div>
+      <div class="sync-row">
+        <div><div class="sync-name">RDG — Employee / Bench / Demand</div><div class="sync-meta">Last sync: Today 09:00 AM</div></div>
+        <button class="btn btn-primary" onclick="UI.simulateSync(this,'RDG')">Sync Now</button>
+      </div>
+      <div class="sync-row">
+        <div><div class="sync-name">Finance Tracker (DATA2.xlsx)</div><div class="sync-meta">Last sync: Mar 1, 2026</div></div>
+        <button class="btn btn-primary" onclick="UI.simulateSync(this,'Finance')">Sync Now</button>
+      </div>
+      <div class="sync-row">
+        <div><div class="sync-name">Best Estimates Input</div><div class="sync-meta">Monthly consolidation</div></div>
+        <button class="btn btn-primary" onclick="UI.simulateSync(this,'BE')">Sync Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toast-icon">✅</div>
+  <div id="toast-msg">Action completed</div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/data.js"></script>
+<script src="pages/dashboard.js"></script>
+<script src="pages/ai-insights.js"></script>
+<script src="pages/pipeline.js"></script>
+<script src="pages/closed-deals.js"></script>
+<script src="pages/employees.js"></script>
+<script src="pages/bench.js"></script>
+<script src="pages/demand.js"></script>
+<script src="pages/fulfillment.js"></script>
+<script src="pages/finance.js"></script>
+<script src="pages/best-estimates.js"></script>
+<script src="pages/be-analytics.js"></script>
+<script src="pages/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
